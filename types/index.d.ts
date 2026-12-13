@@ -409,6 +409,7 @@ declare module 'nekosia.js' {
      * All methods are asynchronous and return a Promise.
      */
     export const NekosiaAPI: {
+        setUserAgent(value: string): void;
         buildQueryParams(options?: Record<string, unknown>): string;
         makeHttpRequest(endpoint: string): Promise<unknown>;
         /**

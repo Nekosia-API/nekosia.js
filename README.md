@@ -57,10 +57,12 @@ The full list of tags is available [on the Booru site](https://nekosia.cat/booru
 
 
 ## 🤔 How to Use?
+Set the [User-Agent](https://nekosia.cat/documentation?page=tos#api-user-agent) once at startup. This applies to all requests from this module, including version checks. Replace the sample with your app name, version, and project URL or a working public contact email.
 
 ### Simple Example
 ```js
 const { NekosiaAPI } = require('nekosia.js');
+NekosiaAPI.setUserAgent('NekoBot/2.4.1 (+https://example.com)');
 
 (async () => {
 	const response1 = await NekosiaAPI.fetchCategoryImages('catgirl');

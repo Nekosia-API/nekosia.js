@@ -4,6 +4,10 @@ const API_URL = `${BASE_URL}/api/v1`;
 const VALID_SESSIONS = new Set(['id', 'ip']);
 
 class NekosiaAPI {
+	setUserAgent(value) {
+		https.setUserAgent(value);
+	}
+
 	buildQueryParams(options = {}) {
 		return Object.entries(options)
 			.filter(([, value]) =>

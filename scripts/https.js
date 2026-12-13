@@ -1,7 +1,10 @@
 const client = require(process.env.NEKOSIA_API_LOCAL ? 'http' : 'https');
 const { name, version } = require('../package.json');
 
+const { validateHeaderValue } = require('node:http');
+
 const headers = {
+	Accept: 'application/json',
 	'User-Agent': `${name}/${version} (+https://github.com/Nekosia-API/nekosia.js)${process.env.NODE_TEST_CONTEXT ? ` node-test/${process.versions.node}` : ''}`,
 };
 
@@ -51,4 +54,10 @@ const get = async url => {
 	});
 };
 
-module.exports = { get, version };
+const setUserAgent = value => {
+	if (typeof value !== 'string' || !value.trim()) throw new TypeError('User-Agent must be a non-empty string');
+	validateHeaderValue('User-Agent', value);
+	headers['User-Agent'] = value.trim();
+};
+
+module.exports = { get, version, setUserAgent };

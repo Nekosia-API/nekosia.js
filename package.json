@@ -1,6 +1,6 @@
 {
   "name": "nekosia.js",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "description": "A simple wrapper for the Nekosia API that provides easy access to random anime images. Enrich your projects with a touch of anime magic and feline charm, meow~! Discover why switching to Nekosia is the purrfect choice! 💗",
   "keywords": [
     "anime",
@@ -70,13 +70,10 @@
     "test": "node --test",
     "update-tags": "node scripts/update-tags.js"
   },
-  "allowScripts": {
-    "unrs-resolver@1.12.2": true
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0"
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
   },
   "engines": {
     "node": ">=22.12.0"
